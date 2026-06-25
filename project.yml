@@ -1,0 +1,58 @@
+name: WiFive
+options:
+  bundleIdPrefix: com.jeroenvdv
+  deploymentTarget:
+    macOS: "13.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: false
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+targets:
+  WiFiveCore:
+    type: framework
+    platform: macOS
+    sources:
+      - path: Sources/WiFiveCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jeroenvdv.WiFiveCore
+        PRODUCT_NAME: WiFiveCore
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        GENERATE_INFOPLIST_FILE: true
+  WiFive:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources/WiFiveApp
+    dependencies:
+      - target: WiFiveCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jeroenvdv.WiFive
+        PRODUCT_NAME: Wi-five
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        INFOPLIST_EXPAND_BUILD_SETTINGS: true
+        LD_RUNPATH_SEARCH_PATHS:
+          - "@executable_path/../Frameworks"
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        OTHER_LDFLAGS:
+          - "-framework"
+          - "CoreWLAN"
+          - "-framework"
+          - "ServiceManagement"
+  WiFiveCoreTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests/WiFiveCoreTests
+    dependencies:
+      - target: WiFiveCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.jeroenvdv.WiFiveCoreTests
+        GENERATE_INFOPLIST_FILE: true
